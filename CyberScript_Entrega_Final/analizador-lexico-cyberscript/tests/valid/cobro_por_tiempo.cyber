@@ -1,0 +1,12 @@
+// Cobro por tiempo de uso de computadora
+entero horas = 3;
+flotante tarifa = 15.00;
+flotante total = 0.0;
+
+mientras (horas > 0) hacer
+    total = total + tarifa;
+    horas = horas - 1;
+fin_mientras;
+
+imprimir("Total por uso de computadora:");
+cobrar(total);

@@ -1,0 +1,13 @@
+// Descuento para estudiantes del cibercafe
+flotante total = 150.00;
+booleano estudiante = verdadero;
+
+si (estudiante == verdadero y total >= 100.00) entonces
+    total = total - (total * 0.15);
+    descuento(15);
+sino
+    imprimir("Sin descuento");
+fin_si;
+
+imprimir("Total a pagar:");
+cobrar(total);

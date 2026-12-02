@@ -1,0 +1,5 @@
+// Prueba de errores lexicos mixtos
+entero 123copias = 10;
+flotante precio = 2.50.99;
+cadena cliente = "Cliente\zVIP";
+imprimir("Ticket de venta sin cerrar

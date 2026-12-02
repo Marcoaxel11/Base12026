@@ -1,0 +1,7 @@
+// Venta de impresiones en el cibercafe
+entero cantidad = 10;
+flotante precio = 2.50;
+flotante total = cantidad * precio;
+
+imprimir("Total de la venta:");
+cobrar(total);

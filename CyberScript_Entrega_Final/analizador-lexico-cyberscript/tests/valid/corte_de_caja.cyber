@@ -1,0 +1,33 @@
+// Corte de caja del cibercafe: usa todas las construcciones del lenguaje
+funcion calcular_iva(subtotal) {
+    cobrar(subtotal * 0.16);
+}
+
+entero tickets = 0;
+entero copias_bn = 25;
+flotante caja = 0.0;
+cadena turno = "Matutino\tCaja 1\n";
+booleano abierto = verdadero;
+
+// vender(producto, cantidad)
+vender("Impresion B/N", copias_bn);
+vender("Renta PC 1 hora", 2);
+
+para tickets = 1 hacer
+    caja = caja + 15.50;
+fin_para;
+
+repetir
+    copias_bn = copias_bn - 5;
+fin_repetir;
+
+si (copias_bn % 2 != 0 o caja <= 100.0) entonces
+    imprimir("Revisar inventario de papel");
+fin_si;
+
+si (!abierto) entonces
+    imprimir("Caja cerrada");
+fin_si;
+
+calcular_iva(caja);
+imprimir(turno);

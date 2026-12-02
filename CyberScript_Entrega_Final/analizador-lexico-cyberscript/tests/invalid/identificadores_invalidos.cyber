@@ -1,0 +1,9 @@
+// Identificadores invalidos y simbolos desconocidos
+entero @copias = 3;
+flotante $precio = 2.50;
+entero 2do_turno = 1;
+entero año = 2026;
+flotante total = copias & precio;
+cadena nota = "pago con tarjeta" ? ;
+entero nombre_de_variable_demasiado_largo_cyber = 1;
+flotante cambio = 3. + 2;

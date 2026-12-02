@@ -1,0 +1,67 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/valid/cobro_por_tiempo.cyber
+========================================================================
+Código fuente:
+    1 | // Cobro por tiempo de uso de computadora
+    2 | entero horas = 3;
+    3 | flotante tarifa = 15.00;
+    4 | flotante total = 0.0;
+    5 | 
+    6 | mientras (horas > 0) hacer
+    7 |     total = total + tarifa;
+    8 |     horas = horas - 1;
+    9 | fin_mientras;
+   10 | 
+   11 | imprimir("Total por uso de computadora:");
+   12 | cobrar(total);
+
+Token List:
+    1: (KEYWORD, "entero")             TIPO_ENTERO      [L2:C1]
+    2: (IDENTIFIER, "horas")           ID               [L2:C8]
+    3: (OPERATOR, "=")                 ASIGNACION       [L2:C14]
+    4: (NUMBER, "3")                   NUMERO_ENTERO    [L2:C16]
+    5: (DELIMITER, ";")                PUNTO_COMA       [L2:C17]
+    6: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L3:C1]
+    7: (IDENTIFIER, "tarifa")          ID               [L3:C10]
+    8: (OPERATOR, "=")                 ASIGNACION       [L3:C17]
+    9: (NUMBER, "15.00")               NUMERO_FLOTANTE  [L3:C19]
+   10: (DELIMITER, ";")                PUNTO_COMA       [L3:C24]
+   11: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L4:C1]
+   12: (IDENTIFIER, "total")           ID               [L4:C10]
+   13: (OPERATOR, "=")                 ASIGNACION       [L4:C16]
+   14: (NUMBER, "0.0")                 NUMERO_FLOTANTE  [L4:C18]
+   15: (DELIMITER, ";")                PUNTO_COMA       [L4:C21]
+   16: (KEYWORD, "mientras")           MIENTRAS         [L6:C1]
+   17: (DELIMITER, "(")                PAREN_IZQ        [L6:C10]
+   18: (IDENTIFIER, "horas")           ID               [L6:C11]
+   19: (OPERATOR, ">")                 MAYOR            [L6:C17]
+   20: (NUMBER, "0")                   NUMERO_ENTERO    [L6:C19]
+   21: (DELIMITER, ")")                PAREN_DER        [L6:C20]
+   22: (KEYWORD, "hacer")              HACER            [L6:C22]
+   23: (IDENTIFIER, "total")           ID               [L7:C5]
+   24: (OPERATOR, "=")                 ASIGNACION       [L7:C11]
+   25: (IDENTIFIER, "total")           ID               [L7:C13]
+   26: (OPERATOR, "+")                 SUMA             [L7:C19]
+   27: (IDENTIFIER, "tarifa")          ID               [L7:C21]
+   28: (DELIMITER, ";")                PUNTO_COMA       [L7:C27]
+   29: (IDENTIFIER, "horas")           ID               [L8:C5]
+   30: (OPERATOR, "=")                 ASIGNACION       [L8:C11]
+   31: (IDENTIFIER, "horas")           ID               [L8:C13]
+   32: (OPERATOR, "-")                 RESTA            [L8:C19]
+   33: (NUMBER, "1")                   NUMERO_ENTERO    [L8:C21]
+   34: (DELIMITER, ";")                PUNTO_COMA       [L8:C22]
+   35: (KEYWORD, "fin_mientras")       FIN_MIENTRAS     [L9:C1]
+   36: (DELIMITER, ";")                PUNTO_COMA       [L9:C13]
+   37: (KEYWORD, "imprimir")           IMPRIMIR         [L11:C1]
+   38: (DELIMITER, "(")                PAREN_IZQ        [L11:C9]
+   39: (STRING, "Total por uso de computadora:") CADENA           [L11:C10]
+   40: (DELIMITER, ")")                PAREN_DER        [L11:C41]
+   41: (DELIMITER, ";")                PUNTO_COMA       [L11:C42]
+   42: (KEYWORD, "cobrar")             COBRAR           [L12:C1]
+   43: (DELIMITER, "(")                PAREN_IZQ        [L12:C7]
+   44: (IDENTIFIER, "total")           ID               [L12:C8]
+   45: (DELIMITER, ")")                PAREN_DER        [L12:C13]
+   46: (DELIMITER, ";")                PUNTO_COMA       [L12:C14]
+
+Resumen: 46 tokens  |  DELIMITER 14, IDENTIFIER 10, KEYWORD 8, NUMBER 5, OPERATOR 8, STRING 1
+RESULTADO: No lexical errors found. Programa listo para el análisis sintáctico.
