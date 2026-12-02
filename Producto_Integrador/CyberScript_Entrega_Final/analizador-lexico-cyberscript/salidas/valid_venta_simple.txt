@@ -1,0 +1,43 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/valid/venta_simple.cyber
+========================================================================
+Código fuente:
+    1 | // Venta de impresiones en el cibercafe
+    2 | entero cantidad = 10;
+    3 | flotante precio = 2.50;
+    4 | flotante total = cantidad * precio;
+    5 | 
+    6 | imprimir("Total de la venta:");
+    7 | cobrar(total);
+
+Token List:
+    1: (KEYWORD, "entero")             TIPO_ENTERO      [L2:C1]
+    2: (IDENTIFIER, "cantidad")        ID               [L2:C8]
+    3: (OPERATOR, "=")                 ASIGNACION       [L2:C17]
+    4: (NUMBER, "10")                  NUMERO_ENTERO    [L2:C19]
+    5: (DELIMITER, ";")                PUNTO_COMA       [L2:C21]
+    6: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L3:C1]
+    7: (IDENTIFIER, "precio")          ID               [L3:C10]
+    8: (OPERATOR, "=")                 ASIGNACION       [L3:C17]
+    9: (NUMBER, "2.50")                NUMERO_FLOTANTE  [L3:C19]
+   10: (DELIMITER, ";")                PUNTO_COMA       [L3:C23]
+   11: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L4:C1]
+   12: (IDENTIFIER, "total")           ID               [L4:C10]
+   13: (OPERATOR, "=")                 ASIGNACION       [L4:C16]
+   14: (IDENTIFIER, "cantidad")        ID               [L4:C18]
+   15: (OPERATOR, "*")                 MULTIPLICACION   [L4:C27]
+   16: (IDENTIFIER, "precio")          ID               [L4:C29]
+   17: (DELIMITER, ";")                PUNTO_COMA       [L4:C35]
+   18: (KEYWORD, "imprimir")           IMPRIMIR         [L6:C1]
+   19: (DELIMITER, "(")                PAREN_IZQ        [L6:C9]
+   20: (STRING, "Total de la venta:")  CADENA           [L6:C10]
+   21: (DELIMITER, ")")                PAREN_DER        [L6:C30]
+   22: (DELIMITER, ";")                PUNTO_COMA       [L6:C31]
+   23: (KEYWORD, "cobrar")             COBRAR           [L7:C1]
+   24: (DELIMITER, "(")                PAREN_IZQ        [L7:C7]
+   25: (IDENTIFIER, "total")           ID               [L7:C8]
+   26: (DELIMITER, ")")                PAREN_DER        [L7:C13]
+   27: (DELIMITER, ";")                PUNTO_COMA       [L7:C14]
+
+Resumen: 27 tokens  |  DELIMITER 9, IDENTIFIER 6, KEYWORD 5, NUMBER 2, OPERATOR 4, STRING 1
+RESULTADO: No lexical errors found. Programa listo para el análisis sintáctico.

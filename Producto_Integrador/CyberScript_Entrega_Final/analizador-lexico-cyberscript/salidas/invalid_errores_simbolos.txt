@@ -1,0 +1,61 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/invalid/errores_simbolos.cyber
+========================================================================
+Código fuente:
+    1 | // Prueba de simbolos no permitidos
+    2 | entero copias = 10;
+    3 | flotante precio = 2.50;
+    4 | flotante total = copias @ precio;
+    5 | flotante descuento_total = total $ 2;
+    6 | 
+    7 | imprimir("Total a cobrar:");
+    8 | cobrar(total);
+
+Token List:
+    1: (KEYWORD, "entero")             TIPO_ENTERO      [L2:C1]
+    2: (IDENTIFIER, "copias")          ID               [L2:C8]
+    3: (OPERATOR, "=")                 ASIGNACION       [L2:C15]
+    4: (NUMBER, "10")                  NUMERO_ENTERO    [L2:C17]
+    5: (DELIMITER, ";")                PUNTO_COMA       [L2:C19]
+    6: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L3:C1]
+    7: (IDENTIFIER, "precio")          ID               [L3:C10]
+    8: (OPERATOR, "=")                 ASIGNACION       [L3:C17]
+    9: (NUMBER, "2.50")                NUMERO_FLOTANTE  [L3:C19]
+   10: (DELIMITER, ";")                PUNTO_COMA       [L3:C23]
+   11: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L4:C1]
+   12: (IDENTIFIER, "total")           ID               [L4:C10]
+   13: (OPERATOR, "=")                 ASIGNACION       [L4:C16]
+   14: (IDENTIFIER, "copias")          ID               [L4:C18]
+   15: (IDENTIFIER, "precio")          ID               [L4:C27]
+   16: (DELIMITER, ";")                PUNTO_COMA       [L4:C33]
+   17: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L5:C1]
+   18: (IDENTIFIER, "descuento_total") ID               [L5:C10]
+   19: (OPERATOR, "=")                 ASIGNACION       [L5:C26]
+   20: (IDENTIFIER, "total")           ID               [L5:C28]
+   21: (NUMBER, "2")                   NUMERO_ENTERO    [L5:C36]
+   22: (DELIMITER, ";")                PUNTO_COMA       [L5:C37]
+   23: (KEYWORD, "imprimir")           IMPRIMIR         [L7:C1]
+   24: (DELIMITER, "(")                PAREN_IZQ        [L7:C9]
+   25: (STRING, "Total a cobrar:")     CADENA           [L7:C10]
+   26: (DELIMITER, ")")                PAREN_DER        [L7:C27]
+   27: (DELIMITER, ";")                PUNTO_COMA       [L7:C28]
+   28: (KEYWORD, "cobrar")             COBRAR           [L8:C1]
+   29: (DELIMITER, "(")                PAREN_IZQ        [L8:C7]
+   30: (IDENTIFIER, "total")           ID               [L8:C8]
+   31: (DELIMITER, ")")                PAREN_DER        [L8:C13]
+   32: (DELIMITER, ";")                PUNTO_COMA       [L8:C14]
+
+Error List:
+  Línea 4, Columna 25: Símbolo desconocido '@' detectado.
+  Línea 5, Columna 34: Símbolo desconocido '$' detectado.
+
+Detalle (código y ubicación):
+  [LEX001 ERROR] Línea 4, Columna 25: Símbolo desconocido '@' detectado.
+        4 | flotante total = copias @ precio;
+          |                         ^
+  [LEX001 ERROR] Línea 5, Columna 34: Símbolo desconocido '$' detectado.
+        5 | flotante descuento_total = total $ 2;
+          |                                  ^
+
+Resumen: 32 tokens  |  DELIMITER 10, IDENTIFIER 8, KEYWORD 6, NUMBER 3, OPERATOR 4, STRING 1
+RESULTADO: 2 error(es) léxico(s), 0 advertencia(s). El programa NO es válido.

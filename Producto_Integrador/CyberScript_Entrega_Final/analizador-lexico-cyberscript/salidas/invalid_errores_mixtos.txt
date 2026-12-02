@@ -1,0 +1,51 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/invalid/errores_mixtos.cyber
+========================================================================
+Código fuente:
+    1 | // Prueba de errores lexicos mixtos
+    2 | entero 123copias = 10;
+    3 | flotante precio = 2.50.99;
+    4 | cadena cliente = "Cliente\zVIP";
+    5 | imprimir("Ticket de venta sin cerrar
+
+Token List:
+    1: (KEYWORD, "entero")             TIPO_ENTERO      [L2:C1]
+    2: (OPERATOR, "=")                 ASIGNACION       [L2:C18]
+    3: (NUMBER, "10")                  NUMERO_ENTERO    [L2:C20]
+    4: (DELIMITER, ";")                PUNTO_COMA       [L2:C22]
+    5: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L3:C1]
+    6: (IDENTIFIER, "precio")          ID               [L3:C10]
+    7: (OPERATOR, "=")                 ASIGNACION       [L3:C17]
+    8: (DELIMITER, ";")                PUNTO_COMA       [L3:C26]
+    9: (KEYWORD, "cadena")             TIPO_CADENA      [L4:C1]
+   10: (IDENTIFIER, "cliente")         ID               [L4:C8]
+   11: (OPERATOR, "=")                 ASIGNACION       [L4:C16]
+   12: (STRING, "Cliente\zVIP")        CADENA           [L4:C18]
+   13: (DELIMITER, ";")                PUNTO_COMA       [L4:C32]
+   14: (KEYWORD, "imprimir")           IMPRIMIR         [L5:C1]
+   15: (DELIMITER, "(")                PAREN_IZQ        [L5:C9]
+
+Error List:
+  Línea 2, Columna 8: Identificador inválido '123copias': un identificador no puede comenzar con un dígito.
+  Línea 3, Columna 19: Número inválido '2.50.99': se permite un solo punto decimal seguido de dígitos.
+  Línea 5, Columna 10: Cadena sin cerrar: falta la comilla doble (") de cierre.
+
+Warning List:
+  Línea 4, Columna 26: Secuencia de escape desconocida '\z' (válidas: \n \t \" \\).
+
+Detalle (código y ubicación):
+  [LEX005 ERROR] Línea 2, Columna 8: Identificador inválido '123copias': un identificador no puede comenzar con un dígito.
+        2 | entero 123copias = 10;
+          |        ^~~~~~~~~
+  [LEX003 ERROR] Línea 3, Columna 19: Número inválido '2.50.99': se permite un solo punto decimal seguido de dígitos.
+        3 | flotante precio = 2.50.99;
+          |                   ^~~~~~~
+  [LEX004 ADVERTENCIA] Línea 4, Columna 26: Secuencia de escape desconocida '\z' (válidas: \n \t \" \\).
+        4 | cadena cliente = "Cliente\zVIP";
+          |                          ^~
+  [LEX002 ERROR] Línea 5, Columna 10: Cadena sin cerrar: falta la comilla doble (") de cierre.
+        5 | imprimir("Ticket de venta sin cerrar
+          |          ^
+
+Resumen: 15 tokens  |  DELIMITER 4, IDENTIFIER 2, KEYWORD 4, NUMBER 1, OPERATOR 3, STRING 1
+RESULTADO: 3 error(es) léxico(s), 1 advertencia(s). El programa NO es válido.

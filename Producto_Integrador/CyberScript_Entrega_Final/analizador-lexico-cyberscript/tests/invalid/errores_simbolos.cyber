@@ -1,0 +1,8 @@
+// Prueba de simbolos no permitidos
+entero copias = 10;
+flotante precio = 2.50;
+flotante total = copias @ precio;
+flotante descuento_total = total $ 2;
+
+imprimir("Total a cobrar:");
+cobrar(total);

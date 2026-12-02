@@ -1,0 +1,160 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/valid/corte_de_caja.cyber
+========================================================================
+Código fuente:
+    1 | // Corte de caja del cibercafe: usa todas las construcciones del lenguaje
+    2 | funcion calcular_iva(subtotal) {
+    3 |     cobrar(subtotal * 0.16);
+    4 | }
+    5 | 
+    6 | entero tickets = 0;
+    7 | entero copias_bn = 25;
+    8 | flotante caja = 0.0;
+    9 | cadena turno = "Matutino\tCaja 1\n";
+   10 | booleano abierto = verdadero;
+   11 | 
+   12 | // vender(producto, cantidad)
+   13 | vender("Impresion B/N", copias_bn);
+   14 | vender("Renta PC 1 hora", 2);
+   15 | 
+   16 | para tickets = 1 hacer
+   17 |     caja = caja + 15.50;
+   18 | fin_para;
+   19 | 
+   20 | repetir
+   21 |     copias_bn = copias_bn - 5;
+   22 | fin_repetir;
+   23 | 
+   24 | si (copias_bn % 2 != 0 o caja <= 100.0) entonces
+   25 |     imprimir("Revisar inventario de papel");
+   26 | fin_si;
+   27 | 
+   28 | si (!abierto) entonces
+   29 |     imprimir("Caja cerrada");
+   30 | fin_si;
+   31 | 
+   32 | calcular_iva(caja);
+   33 | imprimir(turno);
+
+Token List:
+    1: (KEYWORD, "funcion")            FUNCION          [L2:C1]
+    2: (IDENTIFIER, "calcular_iva")    ID               [L2:C9]
+    3: (DELIMITER, "(")                PAREN_IZQ        [L2:C21]
+    4: (IDENTIFIER, "subtotal")        ID               [L2:C22]
+    5: (DELIMITER, ")")                PAREN_DER        [L2:C30]
+    6: (DELIMITER, "{")                LLAVE_IZQ        [L2:C32]
+    7: (KEYWORD, "cobrar")             COBRAR           [L3:C5]
+    8: (DELIMITER, "(")                PAREN_IZQ        [L3:C11]
+    9: (IDENTIFIER, "subtotal")        ID               [L3:C12]
+   10: (OPERATOR, "*")                 MULTIPLICACION   [L3:C21]
+   11: (NUMBER, "0.16")                NUMERO_FLOTANTE  [L3:C23]
+   12: (DELIMITER, ")")                PAREN_DER        [L3:C27]
+   13: (DELIMITER, ";")                PUNTO_COMA       [L3:C28]
+   14: (DELIMITER, "}")                LLAVE_DER        [L4:C1]
+   15: (KEYWORD, "entero")             TIPO_ENTERO      [L6:C1]
+   16: (IDENTIFIER, "tickets")         ID               [L6:C8]
+   17: (OPERATOR, "=")                 ASIGNACION       [L6:C16]
+   18: (NUMBER, "0")                   NUMERO_ENTERO    [L6:C18]
+   19: (DELIMITER, ";")                PUNTO_COMA       [L6:C19]
+   20: (KEYWORD, "entero")             TIPO_ENTERO      [L7:C1]
+   21: (IDENTIFIER, "copias_bn")       ID               [L7:C8]
+   22: (OPERATOR, "=")                 ASIGNACION       [L7:C18]
+   23: (NUMBER, "25")                  NUMERO_ENTERO    [L7:C20]
+   24: (DELIMITER, ";")                PUNTO_COMA       [L7:C22]
+   25: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L8:C1]
+   26: (IDENTIFIER, "caja")            ID               [L8:C10]
+   27: (OPERATOR, "=")                 ASIGNACION       [L8:C15]
+   28: (NUMBER, "0.0")                 NUMERO_FLOTANTE  [L8:C17]
+   29: (DELIMITER, ";")                PUNTO_COMA       [L8:C20]
+   30: (KEYWORD, "cadena")             TIPO_CADENA      [L9:C1]
+   31: (IDENTIFIER, "turno")           ID               [L9:C8]
+   32: (OPERATOR, "=")                 ASIGNACION       [L9:C14]
+   33: (STRING, "Matutino\tCaja 1\n")  CADENA           [L9:C16]
+   34: (DELIMITER, ";")                PUNTO_COMA       [L9:C36]
+   35: (KEYWORD, "booleano")           TIPO_BOOLEANO    [L10:C1]
+   36: (IDENTIFIER, "abierto")         ID               [L10:C10]
+   37: (OPERATOR, "=")                 ASIGNACION       [L10:C18]
+   38: (BOOLEAN, "verdadero")          BOOLEANO         [L10:C20]
+   39: (DELIMITER, ";")                PUNTO_COMA       [L10:C29]
+   40: (KEYWORD, "vender")             VENDER           [L13:C1]
+   41: (DELIMITER, "(")                PAREN_IZQ        [L13:C7]
+   42: (STRING, "Impresion B/N")       CADENA           [L13:C8]
+   43: (DELIMITER, ",")                COMA             [L13:C23]
+   44: (IDENTIFIER, "copias_bn")       ID               [L13:C25]
+   45: (DELIMITER, ")")                PAREN_DER        [L13:C34]
+   46: (DELIMITER, ";")                PUNTO_COMA       [L13:C35]
+   47: (KEYWORD, "vender")             VENDER           [L14:C1]
+   48: (DELIMITER, "(")                PAREN_IZQ        [L14:C7]
+   49: (STRING, "Renta PC 1 hora")     CADENA           [L14:C8]
+   50: (DELIMITER, ",")                COMA             [L14:C25]
+   51: (NUMBER, "2")                   NUMERO_ENTERO    [L14:C27]
+   52: (DELIMITER, ")")                PAREN_DER        [L14:C28]
+   53: (DELIMITER, ";")                PUNTO_COMA       [L14:C29]
+   54: (KEYWORD, "para")               PARA             [L16:C1]
+   55: (IDENTIFIER, "tickets")         ID               [L16:C6]
+   56: (OPERATOR, "=")                 ASIGNACION       [L16:C14]
+   57: (NUMBER, "1")                   NUMERO_ENTERO    [L16:C16]
+   58: (KEYWORD, "hacer")              HACER            [L16:C18]
+   59: (IDENTIFIER, "caja")            ID               [L17:C5]
+   60: (OPERATOR, "=")                 ASIGNACION       [L17:C10]
+   61: (IDENTIFIER, "caja")            ID               [L17:C12]
+   62: (OPERATOR, "+")                 SUMA             [L17:C17]
+   63: (NUMBER, "15.50")               NUMERO_FLOTANTE  [L17:C19]
+   64: (DELIMITER, ";")                PUNTO_COMA       [L17:C24]
+   65: (KEYWORD, "fin_para")           FIN_PARA         [L18:C1]
+   66: (DELIMITER, ";")                PUNTO_COMA       [L18:C9]
+   67: (KEYWORD, "repetir")            REPETIR          [L20:C1]
+   68: (IDENTIFIER, "copias_bn")       ID               [L21:C5]
+   69: (OPERATOR, "=")                 ASIGNACION       [L21:C15]
+   70: (IDENTIFIER, "copias_bn")       ID               [L21:C17]
+   71: (OPERATOR, "-")                 RESTA            [L21:C27]
+   72: (NUMBER, "5")                   NUMERO_ENTERO    [L21:C29]
+   73: (DELIMITER, ";")                PUNTO_COMA       [L21:C30]
+   74: (KEYWORD, "fin_repetir")        FIN_REPETIR      [L22:C1]
+   75: (DELIMITER, ";")                PUNTO_COMA       [L22:C12]
+   76: (KEYWORD, "si")                 SI               [L24:C1]
+   77: (DELIMITER, "(")                PAREN_IZQ        [L24:C4]
+   78: (IDENTIFIER, "copias_bn")       ID               [L24:C5]
+   79: (OPERATOR, "%")                 MODULO           [L24:C15]
+   80: (NUMBER, "2")                   NUMERO_ENTERO    [L24:C17]
+   81: (OPERATOR, "!=")                DIFERENTE        [L24:C19]
+   82: (NUMBER, "0")                   NUMERO_ENTERO    [L24:C22]
+   83: (OPERATOR, "o")                 OR               [L24:C24]
+   84: (IDENTIFIER, "caja")            ID               [L24:C26]
+   85: (OPERATOR, "<=")                MENOR_IGUAL      [L24:C31]
+   86: (NUMBER, "100.0")               NUMERO_FLOTANTE  [L24:C34]
+   87: (DELIMITER, ")")                PAREN_DER        [L24:C39]
+   88: (KEYWORD, "entonces")           ENTONCES         [L24:C41]
+   89: (KEYWORD, "imprimir")           IMPRIMIR         [L25:C5]
+   90: (DELIMITER, "(")                PAREN_IZQ        [L25:C13]
+   91: (STRING, "Revisar inventario de papel") CADENA           [L25:C14]
+   92: (DELIMITER, ")")                PAREN_DER        [L25:C43]
+   93: (DELIMITER, ";")                PUNTO_COMA       [L25:C44]
+   94: (KEYWORD, "fin_si")             FIN_SI           [L26:C1]
+   95: (DELIMITER, ";")                PUNTO_COMA       [L26:C7]
+   96: (KEYWORD, "si")                 SI               [L28:C1]
+   97: (DELIMITER, "(")                PAREN_IZQ        [L28:C4]
+   98: (OPERATOR, "!")                 NOT              [L28:C5]
+   99: (IDENTIFIER, "abierto")         ID               [L28:C6]
+  100: (DELIMITER, ")")                PAREN_DER        [L28:C13]
+  101: (KEYWORD, "entonces")           ENTONCES         [L28:C15]
+  102: (KEYWORD, "imprimir")           IMPRIMIR         [L29:C5]
+  103: (DELIMITER, "(")                PAREN_IZQ        [L29:C13]
+  104: (STRING, "Caja cerrada")        CADENA           [L29:C14]
+  105: (DELIMITER, ")")                PAREN_DER        [L29:C28]
+  106: (DELIMITER, ";")                PUNTO_COMA       [L29:C29]
+  107: (KEYWORD, "fin_si")             FIN_SI           [L30:C1]
+  108: (DELIMITER, ";")                PUNTO_COMA       [L30:C7]
+  109: (IDENTIFIER, "calcular_iva")    ID               [L32:C1]
+  110: (DELIMITER, "(")                PAREN_IZQ        [L32:C13]
+  111: (IDENTIFIER, "caja")            ID               [L32:C14]
+  112: (DELIMITER, ")")                PAREN_DER        [L32:C18]
+  113: (DELIMITER, ";")                PUNTO_COMA       [L32:C19]
+  114: (KEYWORD, "imprimir")           IMPRIMIR         [L33:C1]
+  115: (DELIMITER, "(")                PAREN_IZQ        [L33:C9]
+  116: (IDENTIFIER, "turno")           ID               [L33:C10]
+  117: (DELIMITER, ")")                PAREN_DER        [L33:C15]
+  118: (DELIMITER, ";")                PUNTO_COMA       [L33:C16]
+
+Resumen: 118 tokens  |  BOOLEAN 1, DELIMITER 42, IDENTIFIER 20, KEYWORD 23, NUMBER 11, OPERATOR 16, STRING 5
+RESULTADO: No lexical errors found. Programa listo para el análisis sintáctico.

@@ -1,0 +1,94 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/invalid/identificadores_invalidos.cyber
+========================================================================
+Código fuente:
+    1 | // Identificadores invalidos y simbolos desconocidos
+    2 | entero @copias = 3;
+    3 | flotante $precio = 2.50;
+    4 | entero 2do_turno = 1;
+    5 | entero año = 2026;
+    6 | flotante total = copias & precio;
+    7 | cadena nota = "pago con tarjeta" ? ;
+    8 | entero nombre_de_variable_demasiado_largo_cyber = 1;
+    9 | flotante cambio = 3. + 2;
+
+Token List:
+    1: (KEYWORD, "entero")             TIPO_ENTERO      [L2:C1]
+    2: (OPERATOR, "=")                 ASIGNACION       [L2:C16]
+    3: (NUMBER, "3")                   NUMERO_ENTERO    [L2:C18]
+    4: (DELIMITER, ";")                PUNTO_COMA       [L2:C19]
+    5: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L3:C1]
+    6: (OPERATOR, "=")                 ASIGNACION       [L3:C18]
+    7: (NUMBER, "2.50")                NUMERO_FLOTANTE  [L3:C20]
+    8: (DELIMITER, ";")                PUNTO_COMA       [L3:C24]
+    9: (KEYWORD, "entero")             TIPO_ENTERO      [L4:C1]
+   10: (OPERATOR, "=")                 ASIGNACION       [L4:C18]
+   11: (NUMBER, "1")                   NUMERO_ENTERO    [L4:C20]
+   12: (DELIMITER, ";")                PUNTO_COMA       [L4:C21]
+   13: (KEYWORD, "entero")             TIPO_ENTERO      [L5:C1]
+   14: (OPERATOR, "=")                 ASIGNACION       [L5:C12]
+   15: (NUMBER, "2026")                NUMERO_ENTERO    [L5:C14]
+   16: (DELIMITER, ";")                PUNTO_COMA       [L5:C18]
+   17: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L6:C1]
+   18: (IDENTIFIER, "total")           ID               [L6:C10]
+   19: (OPERATOR, "=")                 ASIGNACION       [L6:C16]
+   20: (IDENTIFIER, "copias")          ID               [L6:C18]
+   21: (IDENTIFIER, "precio")          ID               [L6:C27]
+   22: (DELIMITER, ";")                PUNTO_COMA       [L6:C33]
+   23: (KEYWORD, "cadena")             TIPO_CADENA      [L7:C1]
+   24: (IDENTIFIER, "nota")            ID               [L7:C8]
+   25: (OPERATOR, "=")                 ASIGNACION       [L7:C13]
+   26: (STRING, "pago con tarjeta")    CADENA           [L7:C15]
+   27: (DELIMITER, ";")                PUNTO_COMA       [L7:C36]
+   28: (KEYWORD, "entero")             TIPO_ENTERO      [L8:C1]
+   29: (IDENTIFIER, "nombre_de_variable_demasiado_largo_cyber") ID               [L8:C8]
+   30: (OPERATOR, "=")                 ASIGNACION       [L8:C49]
+   31: (NUMBER, "1")                   NUMERO_ENTERO    [L8:C51]
+   32: (DELIMITER, ";")                PUNTO_COMA       [L8:C52]
+   33: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L9:C1]
+   34: (IDENTIFIER, "cambio")          ID               [L9:C10]
+   35: (OPERATOR, "=")                 ASIGNACION       [L9:C17]
+   36: (OPERATOR, "+")                 SUMA             [L9:C22]
+   37: (NUMBER, "2")                   NUMERO_ENTERO    [L9:C24]
+   38: (DELIMITER, ";")                PUNTO_COMA       [L9:C25]
+
+Error List:
+  Línea 2, Columna 8: Identificador inválido '@copias': un identificador no puede comenzar con el símbolo '@'.
+  Línea 3, Columna 10: Identificador inválido '$precio': un identificador no puede comenzar con el símbolo '$'.
+  Línea 4, Columna 8: Identificador inválido '2do_turno': un identificador no puede comenzar con un dígito.
+  Línea 5, Columna 8: Identificador inválido 'año': un identificador no puede contener el carácter 'ñ' (solo letras sin acento, dígitos y _).
+  Línea 6, Columna 25: Símbolo desconocido '&' detectado.
+  Línea 7, Columna 34: Símbolo desconocido '?' detectado.
+  Línea 9, Columna 19: Número inválido '3.': se permite un solo punto decimal seguido de dígitos.
+
+Warning List:
+  Línea 8, Columna 8: Identificador 'nombre_de_variable_demasiado_largo_cyber' de 40 caracteres (máximo recomendado 31).
+
+Detalle (código y ubicación):
+  [LEX005 ERROR] Línea 2, Columna 8: Identificador inválido '@copias': un identificador no puede comenzar con el símbolo '@'.
+        2 | entero @copias = 3;
+          |        ^~~~~~~
+  [LEX005 ERROR] Línea 3, Columna 10: Identificador inválido '$precio': un identificador no puede comenzar con el símbolo '$'.
+        3 | flotante $precio = 2.50;
+          |          ^~~~~~~
+  [LEX005 ERROR] Línea 4, Columna 8: Identificador inválido '2do_turno': un identificador no puede comenzar con un dígito.
+        4 | entero 2do_turno = 1;
+          |        ^~~~~~~~~
+  [LEX005 ERROR] Línea 5, Columna 8: Identificador inválido 'año': un identificador no puede contener el carácter 'ñ' (solo letras sin acento, dígitos y _).
+        5 | entero año = 2026;
+          |        ^~~
+  [LEX001 ERROR] Línea 6, Columna 25: Símbolo desconocido '&' detectado.
+        6 | flotante total = copias & precio;
+          |                         ^
+  [LEX001 ERROR] Línea 7, Columna 34: Símbolo desconocido '?' detectado.
+        7 | cadena nota = "pago con tarjeta" ? ;
+          |                                  ^
+  [LEX006 ADVERTENCIA] Línea 8, Columna 8: Identificador 'nombre_de_variable_demasiado_largo_cyber' de 40 caracteres (máximo recomendado 31).
+        8 | entero nombre_de_variable_demasiado_largo_cyber = 1;
+          |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  [LEX003 ERROR] Línea 9, Columna 19: Número inválido '3.': se permite un solo punto decimal seguido de dígitos.
+        9 | flotante cambio = 3. + 2;
+          |                   ^~
+
+Resumen: 38 tokens  |  DELIMITER 8, IDENTIFIER 6, KEYWORD 8, NUMBER 6, OPERATOR 9, STRING 1
+RESULTADO: 7 error(es) léxico(s), 1 advertencia(s). El programa NO es válido.

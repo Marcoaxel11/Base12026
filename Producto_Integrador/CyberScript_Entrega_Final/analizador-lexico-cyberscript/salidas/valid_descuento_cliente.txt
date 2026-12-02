@@ -1,0 +1,76 @@
+========================================================================
+ CyberScript Lexer  |  archivo: tests/valid/descuento_cliente.cyber
+========================================================================
+Código fuente:
+    1 | // Descuento para estudiantes del cibercafe
+    2 | flotante total = 150.00;
+    3 | booleano estudiante = verdadero;
+    4 | 
+    5 | si (estudiante == verdadero y total >= 100.00) entonces
+    6 |     total = total - (total * 0.15);
+    7 |     descuento(15);
+    8 | sino
+    9 |     imprimir("Sin descuento");
+   10 | fin_si;
+   11 | 
+   12 | imprimir("Total a pagar:");
+   13 | cobrar(total);
+
+Token List:
+    1: (KEYWORD, "flotante")           TIPO_FLOTANTE    [L2:C1]
+    2: (IDENTIFIER, "total")           ID               [L2:C10]
+    3: (OPERATOR, "=")                 ASIGNACION       [L2:C16]
+    4: (NUMBER, "150.00")              NUMERO_FLOTANTE  [L2:C18]
+    5: (DELIMITER, ";")                PUNTO_COMA       [L2:C24]
+    6: (KEYWORD, "booleano")           TIPO_BOOLEANO    [L3:C1]
+    7: (IDENTIFIER, "estudiante")      ID               [L3:C10]
+    8: (OPERATOR, "=")                 ASIGNACION       [L3:C21]
+    9: (BOOLEAN, "verdadero")          BOOLEANO         [L3:C23]
+   10: (DELIMITER, ";")                PUNTO_COMA       [L3:C32]
+   11: (KEYWORD, "si")                 SI               [L5:C1]
+   12: (DELIMITER, "(")                PAREN_IZQ        [L5:C4]
+   13: (IDENTIFIER, "estudiante")      ID               [L5:C5]
+   14: (OPERATOR, "==")                IGUAL            [L5:C16]
+   15: (BOOLEAN, "verdadero")          BOOLEANO         [L5:C19]
+   16: (OPERATOR, "y")                 AND              [L5:C29]
+   17: (IDENTIFIER, "total")           ID               [L5:C31]
+   18: (OPERATOR, ">=")                MAYOR_IGUAL      [L5:C37]
+   19: (NUMBER, "100.00")              NUMERO_FLOTANTE  [L5:C40]
+   20: (DELIMITER, ")")                PAREN_DER        [L5:C46]
+   21: (KEYWORD, "entonces")           ENTONCES         [L5:C48]
+   22: (IDENTIFIER, "total")           ID               [L6:C5]
+   23: (OPERATOR, "=")                 ASIGNACION       [L6:C11]
+   24: (IDENTIFIER, "total")           ID               [L6:C13]
+   25: (OPERATOR, "-")                 RESTA            [L6:C19]
+   26: (DELIMITER, "(")                PAREN_IZQ        [L6:C21]
+   27: (IDENTIFIER, "total")           ID               [L6:C22]
+   28: (OPERATOR, "*")                 MULTIPLICACION   [L6:C28]
+   29: (NUMBER, "0.15")                NUMERO_FLOTANTE  [L6:C30]
+   30: (DELIMITER, ")")                PAREN_DER        [L6:C34]
+   31: (DELIMITER, ";")                PUNTO_COMA       [L6:C35]
+   32: (KEYWORD, "descuento")          DESCUENTO        [L7:C5]
+   33: (DELIMITER, "(")                PAREN_IZQ        [L7:C14]
+   34: (NUMBER, "15")                  NUMERO_ENTERO    [L7:C15]
+   35: (DELIMITER, ")")                PAREN_DER        [L7:C17]
+   36: (DELIMITER, ";")                PUNTO_COMA       [L7:C18]
+   37: (KEYWORD, "sino")               SINO             [L8:C1]
+   38: (KEYWORD, "imprimir")           IMPRIMIR         [L9:C5]
+   39: (DELIMITER, "(")                PAREN_IZQ        [L9:C13]
+   40: (STRING, "Sin descuento")       CADENA           [L9:C14]
+   41: (DELIMITER, ")")                PAREN_DER        [L9:C29]
+   42: (DELIMITER, ";")                PUNTO_COMA       [L9:C30]
+   43: (KEYWORD, "fin_si")             FIN_SI           [L10:C1]
+   44: (DELIMITER, ";")                PUNTO_COMA       [L10:C7]
+   45: (KEYWORD, "imprimir")           IMPRIMIR         [L12:C1]
+   46: (DELIMITER, "(")                PAREN_IZQ        [L12:C9]
+   47: (STRING, "Total a pagar:")      CADENA           [L12:C10]
+   48: (DELIMITER, ")")                PAREN_DER        [L12:C26]
+   49: (DELIMITER, ";")                PUNTO_COMA       [L12:C27]
+   50: (KEYWORD, "cobrar")             COBRAR           [L13:C1]
+   51: (DELIMITER, "(")                PAREN_IZQ        [L13:C7]
+   52: (IDENTIFIER, "total")           ID               [L13:C8]
+   53: (DELIMITER, ")")                PAREN_DER        [L13:C13]
+   54: (DELIMITER, ";")                PUNTO_COMA       [L13:C14]
+
+Resumen: 54 tokens  |  BOOLEAN 2, DELIMITER 20, IDENTIFIER 8, KEYWORD 10, NUMBER 4, OPERATOR 8, STRING 2
+RESULTADO: No lexical errors found. Programa listo para el análisis sintáctico.
